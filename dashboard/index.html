@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEV Shield - Attack Detection Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🛡️ MEV Shield</h1>
+            <p class="subtitle">Real-time MEV Attack Detection & Prevention</p>
+            <div class="status">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <h3>Total Detected</h3>
+                <p class="stat-value" id="total-attacks">0</p>
+                <span class="stat-label">All time</span>
+            </div>
+            <div class="stat-card green">
+                <h3>Last Hour</h3>
+                <p class="stat-value" id="last-hour">0</p>
+                <span class="stat-label">Recent activity</span>
+            </div>
+            <div class="stat-card red">
+                <h3>Sandwich Attacks</h3>
+                <p class="stat-value" id="sandwiches">0</p>
+                <span class="stat-label">Last 24h</span>
+            </div>
+            <div class="stat-card yellow">
+                <h3>Front-runs</h3>
+                <p class="stat-value" id="frontruns">0</p>
+                <span class="stat-label">Last 24h</span>
+            </div>
+        </div>
+
+        <!-- Recent Attacks Table -->
+        <div class="attacks-section">
+            <h2>Recent Attacks</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Victim</th>
+                            <th>Transaction</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attacks-table">
+                        <tr>
+                            <td colspan="4" class="no-data">Waiting for attacks...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Contract Info -->
+        <div class="contract-info">
+            <h2>📋 Smart Contract</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value success">✅ Deployed (Local Network)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Address:</span>
+                    <span class="info-value mono">0x5FbDB2315678afecb367f032d93F642f64180aa3</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Security Score:</span>
+                    <span class="info-value warning">71.25/100 (SecureDApp Audit)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Features:</span>
+                    <span class="info-value">Batch Swaps, Emergency Withdraw, Pausable</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

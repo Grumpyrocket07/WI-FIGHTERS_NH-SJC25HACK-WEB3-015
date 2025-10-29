@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEV Shield - Protected Swap Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🛡️ MEV Shield - Protected Swaps</h1>
+            <p class="subtitle">Submit swaps protected from MEV attacks</p>
+            
+            <!-- Wallet Connection -->
+            <div class="wallet-section">
+                <button id="connect-wallet" class="btn-primary">
+                    Connect Wallet
+                </button>
+                <div id="wallet-info" class="wallet-info" style="display: none;">
+                    <span class="wallet-badge">🟢 Connected</span>
+                    <span id="wallet-address" class="wallet-address"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Submit Swap -->
+            <div class="card">
+                <h2>Submit Protected Swap</h2>
+                <form id="swap-form">
+                    <div class="form-group">
+                        <label>Token to Buy</label>
+                        <input 
+                            type="text" 
+                            id="token-address" 
+                            placeholder="0x..." 
+                            class="input"
+                            required
+                        >
+                        <small>Enter ERC20 token address</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ETH Amount</label>
+                        <input 
+                            type="number" 
+                            id="eth-amount" 
+                            placeholder="0.01" 
+                            step="0.001"
+                            min="0.001"
+                            max="100"
+                            class="input"
+                            required
+                        >
+                        <small>Min: 0.001 ETH | Max: 100 ETH</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Min Tokens Expected</label>
+                        <input 
+                            type="number" 
+                            id="min-tokens" 
+                            placeholder="100" 
+                            step="0.01"
+                            class="input"
+                            required
+                        >
+                        <small>Slippage protection - minimum tokens you'll accept</small>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submit-btn">
+                        Submit to Batch
+                    </button>
+                </form>
+
+                <div id="tx-status" class="status-message" style="display: none;"></div>
+            </div>
+
+            <!-- Batch Status -->
+            <div class="card">
+                <h2>Current Batch Status</h2>
+                <div class="batch-info">
+                    <div class="info-row">
+                        <span>Batch ID:</span>
+                        <strong id="batch-id">-</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Swaps in Batch:</span>
+                        <strong id="swap-count">0</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Time Remaining:</span>
+                        <strong id="time-remaining">-</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Deadline:</span>
+                        <strong id="deadline">-</strong>
+                    </div>
+                </div>
+
+                <button id="execute-batch" class="btn-execute" disabled>
+                    Execute Batch
+                </button>
+
+                <div class="batch-swaps" id="batch-swaps">
+                    <h3>Pending Swaps</h3>
+                    <div id="swaps-list" class="swaps-list">
+                        <p class="no-data">No swaps in current batch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contract Info -->
+        <div class="card contract-card">
+            <h2>📋 Contract Information</h2>
+            <div class="contract-grid">
+                <div class="info-item">
+                    <span>Network:</span>
+                    <strong id="network">Hardhat Local</strong>
+                </div>
+                <div class="info-item">
+                    <span>Contract:</span>
+                    <strong class="mono" id="contract-address">0x5FbDB2315678afecb367f032d93F642f64180aa3</strong>
+                </div>
+                <div class="info-item">
+                    <span>Batch Duration:</span>
+                    <strong>30 seconds</strong>
+                </div>
+                <div class="info-item">
+                    <span>Security:</span>
+                    <strong class="success">71.25/100 (Audited)</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ethers.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
